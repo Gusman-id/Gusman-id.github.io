@@ -1,20 +1,48 @@
-// Mengambil data dari file skor.json
-fetch('skor.json')
-    .then(response => response.json())
-    .then(data => {
-        updateBagan(data.matches);
-    });
+// Ganti URL dengan endpoint API Piala Dunia Anda
+const API_URL = "https://football-data.org"; 
+const API_TOKEN = "ISI_TOKEN_API_KAMU_DISINI"; // Didapat gratis setelah daftar di website mereka
 
-function updateBagan(matches) {
-    // 1. Update skor di Babak 32 Besar (Match m1)
-    const m1 = matches.m1;
-    if (m1) {
-        document.querySelector('#m1 .team-1').textContent = `${m1.team1.name} (${m1.team1.score})`;
-        document.querySelector('#m1 .team-2').textContent = `${m1.team2.name} (${m1.team2.score})`;
+// Fungsi untuk mengambil data dari server API
+async function ambilDataPialaDunia() {
+    try {
+        const response = await fetch(API_URL, {
+            headers: { 'X-Auth-Token': API_TOKEN }
+        });
+        const data = await response.json();
         
-        // 2. Otomatis loloskan pemenang m1 ke babak 16 besar (Match m17)
-        if (m1.winner) {
-            document.querySelector('#m17 .team-1').textContent = m1.winner;
+        // Kirim data pertandingan ke fungsi pembaru bagan
+        prosesDataBagan(data.matches);
+    } catch (error) {
+        console.error("Gagal memuat data skor dari API:", error);
+    }
+}
+
+// Fungsi untuk memasukkan data API ke dalam HTML bagan secara otomatis
+function prosesDataBagan(matches) {
+    // Contoh: Mencari pertandingan babak gugur pertama (Match 1)
+    const match1 = matches.find(m => m.matchday === 4 && m.stage === "ROUND_OF_16"); 
+
+    if (match1) {
+        const team1Element = document.querySelector('#m1 .team-1');
+        const team2Element = document.querySelector('#m1 .team-2');
+
+        // Isi nama tim dan skor ke HTML
+        team1Element.textContent = `${match1.homeTeam.name} (${match1.score.fullTime.home ?? 0})`;
+        team2Element.textContent = `${match1.awayTeam.name} (${match1.score.fullTime.away ?? 0})`;
+
+        // Jika pertandingan selesai, otomatis kunci pemenang dan oper ke kotak m17 (Babak Berikutnya)
+        if (match1.status === "FINISHED") {
+            const pemenang = match1.score.winner === "HOME_TEAM" ? match1.homeTeam.name : match1.awayTeam.name;
+            
+            // Tandai warna hijau untuk tim pemenang
+            if (match1.score.winner === "HOME_TEAM") team1Element.classList.add('winner');
+            else team2Element.classList.add('winner');
+
+            // Masukkan pemenang ke slot babak berikutnya (m17)
+            document.querySelector('#m17 .team-1').textContent = pemenang;
         }
     }
 }
+
+// Jalankan fungsi otomatis saat halaman web dibuka
+ambilDataPialaDunia();

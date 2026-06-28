@@ -1,0 +1,68 @@
+/* Pengaturan Dasar Halaman */
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #f2a900; /* Warna emas ala Piala Dunia */
+    margin-bottom: 30px;
+}
+
+/* Container Utama Bagan */
+.tournament-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Kolom Setiap Babak */
+.round {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 600px; /* Tinggi area bagan */
+    min-width: 180px;
+}
+
+.round h2 {
+    font-size: 1rem;
+    color: #aaaaaa;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+}
+
+/* Kotak Pertandingan (Matchup) */
+.matchup {
+    background-color: #2a2a2a;
+    border-radius: 6px;
+    border: 1px solid #444;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Baris Tim di Dalam Kotak */
+.team {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #383838;
+}
+
+.team:last-child {
+    border-bottom: none;
+}
+
+/* Efek Warna Jika Tim Menang */
+.winner {
+    color: #00ff88;
+    font-weight: bold;
+}
