@@ -1,0 +1,9 @@
+{
+  "matches": {
+    "m1": {
+      "team1": { "name": "Indonesia", "score": 2 },
+      "team2": { "name": "Jepang", "score": 1 },
+      "winner": "Indonesia"
+    }
+  }
+}
