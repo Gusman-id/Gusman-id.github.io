@@ -1,6 +1,6 @@
 // Ganti URL dengan endpoint API Piala Dunia Anda
 const API_URL = "https://football-data.org"; 
-const API_TOKEN = "ISI_TOKEN_API_KAMU_DISINI"; // Didapat gratis setelah daftar di website mereka
+const API_TOKEN = "5346335e687d4f50a9ad8ea68b4c402d"; // Didapat gratis setelah daftar di website mereka
 
 // Fungsi untuk mengambil data dari server API
 async function ambilDataPialaDunia() {
