@@ -1,68 +1,611 @@
-/* Pengaturan Dasar Halaman */
-body {
-    background-color: #1a1a1a;
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 20px;
-    text-align: center;
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-h1 {
-    color: #f2a900; /* Warna emas ala Piala Dunia */
-    margin-bottom: 30px;
+:root{
+
+    --gold:#FFD700;
+    --gold2:#FFBA08;
+
+    --blue1:#001233;
+    --blue2:#001845;
+    --blue3:#023E8A;
+
+    --glass:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.15);
+
 }
 
-/* Container Utama Bagan */
-.tournament-container {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    overflow-x: auto;
-    padding: 20px;
-    gap: 20px;
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        rgba(0,18,51,.85),
+        rgba(0,18,51,.95)
+    ),
+    url("https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=2000");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow-x:auto;
+
 }
 
-/* Kolom Setiap Babak */
-.round {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    height: 600px; /* Tinggi area bagan */
-    min-width: 180px;
+/* =========================
+   OVERLAY
+========================= */
+
+.bg-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(255,186,8,.08),
+        transparent 60%
+    );
+
+    pointer-events:none;
+    z-index:-1;
+
 }
 
-.round h2 {
-    font-size: 1rem;
-    color: #aaaaaa;
-    border-bottom: 2px solid #333;
-    padding-bottom: 5px;
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 50px;
+
+    background:rgba(0,0,0,.25);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.08);
+
 }
 
-/* Kotak Pertandingan (Matchup) */
-.matchup {
-    background-color: #2a2a2a;
-    border-radius: 6px;
-    border: 1px solid #444;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+.logo{
+
+    font-size:34px;
+    font-weight:800;
+
 }
 
-/* Baris Tim di Dalam Kotak */
-.team {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 15px;
-    font-size: 0.9rem;
-    border-bottom: 1px solid #383838;
+.logo span{
+
+    color:var(--gold);
+
 }
 
-.team:last-child {
-    border-bottom: none;
+.navbar nav{
+
+    display:flex;
+    gap:35px;
+
 }
 
-/* Efek Warna Jika Tim Menang */
-.winner {
-    color: #00ff88;
-    font-weight: bold;
+.navbar nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.navbar nav a:hover{
+
+    color:var(--gold);
+
+}
+
+.active{
+
+    color:var(--gold)!important;
+
+}
+
+.live-btn{
+
+    background:transparent;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.live-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    text-align:center;
+
+    padding:50px 20px;
+
+}
+
+.hero h1{
+
+    font-size:72px;
+
+    font-weight:800;
+
+    line-height:1;
+
+}
+
+.hero p{
+
+    color:var(--gold);
+
+    font-size:28px;
+
+    margin-top:10px;
+
+    font-weight:700;
+
+}
+
+/* =========================
+   BRACKET
+========================= */
+
+.bracket-container{
+    position:relative;
+    display:grid;
+    grid-template-columns:
+    1fr
+    260px
+    1fr;
+
+    gap:10px;
+
+    padding:30px;
+
+    min-width:1800px;
+}
+
+/* =========================
+   SVG
+========================= */
+
+#svg-lines{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+/* =========================
+   BRACKET SIDE
+========================= */
+
+.left-bracket,
+.right-bracket{
+    display:grid;
+    grid-template-columns:
+    220px
+    220px
+    220px
+    220px;
+
+    gap:40px;
+
+    align-items:center;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/* =========================
+   ROUND TITLE
+========================= */
+
+.round h3{
+
+    text-align:center;
+
+    color:var(--gold);
+
+    margin-bottom:20px;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+}
+
+/* =========================
+   MATCHES
+========================= */
+
+.matches{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* =========================
+   CARD
+========================= */
+
+.match{
+
+    width:210px;
+
+    min-height:76px;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(15px);
+
+    border:
+    1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:10px 12px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+.match:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--gold);
+
+    box-shadow:
+    0 0 15px rgba(255,215,0,.15);
+
+}
+
+/* =========================
+   TEAM
+========================= */
+
+.team{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:6px 0;
+
+    font-size:13px;
+
+}
+
+.team-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.flag{
+
+    width:30px;
+
+    height:20px;
+
+    object-fit:cover;
+
+    border-radius:4px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+.score{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--gold);
+
+}
+
+/* =========================
+   BRACKET SPACING
+========================= */
+
+/* ROUND OF 16 */
+
+#left16 .match,
+#right16 .match{
+
+    margin-top:90px;
+
+    margin-bottom:90px;
+
+}
+
+/* QUARTER FINAL */
+
+#left8 .match,
+#right8 .match{
+
+    margin-top:260px;
+
+    margin-bottom:260px;
+
+}
+
+/* SEMI FINAL */
+
+#left4 .match,
+#right4 .match{
+
+    margin-top:560px;
+
+}
+
+/* =========================
+   CENTER
+========================= */
+
+.center-area{
+
+    min-width:260px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:2;
+
+}
+
+.final-title{
+
+    font-size:48px;
+
+    font-weight:800;
+
+    color:var(--gold);
+
+    margin-bottom:30px;
+
+}
+
+#finalMatch .match{
+
+    width:240px;
+
+    border:
+    2px solid var(--gold);
+
+}
+
+.trophy{
+
+    font-size:120px;
+
+    margin:25px 0;
+
+}
+
+/* =========================
+   UPDATE BOX
+========================= */
+
+.update-box{
+
+    background:var(--glass);
+
+    border:
+    1px solid var(--border);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    text-align:center;
+
+    width:240px;
+
+}
+
+.update-box span{
+
+    display:block;
+
+    opacity:.8;
+
+    margin-bottom:6px;
+
+}
+
+/* =========================
+   INFO PANEL
+========================= */
+
+.info-panel{
+
+    width:90%;
+
+    max-width:1400px;
+
+    margin:50px auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.info-card{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(15px);
+
+    border:
+    1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:center;
+
+}
+
+.info-card div:first-child{
+
+    font-size:34px;
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    opacity:.8;
+
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--gold);
+
+    border-radius:20px;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1400px){
+
+    .hero h1{
+
+        font-size:52px;
+
+    }
+
+    .hero p{
+
+        font-size:22px;
+
+    }
+
+}
+
+#svg-lines{
+
+    overflow:visible;
+
+}
+
+#svg-lines path{
+
+    stroke:#FFD700;
+
+    stroke-width:2;
+
+    fill:none;
+
+    opacity:.7;
+
 }

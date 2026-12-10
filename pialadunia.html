@@ -1,37 +1,298 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bagan 32 Besar Piala Dunia</title>
-    <link rel="stylesheet" href="stylepd.css">
-</head>
-<body>
-    <h1>Bagan Fase Gugur Piala Dunia</h1>
-    
-    <div class="tournament-container">
-        <!-- Babak 32 Besar -->
-        <div class="round round-32">
-            <h2>32 Besar</h2>
-            <div class="matchup" id="m1">
-                <div class="team team-1">Memuat...</div>
-                <div class="team team-2">Memuat...</div>
-            </div>
-            <!-- Duplikat kotak matchup sesuai jumlah pertandingan (16 pertandingan untuk 32 besar) -->
-        </div>
 
-        <!-- Babak 16 Besar -->
-        <div class="round round-16">
-            <h2>16 Besar</h2>
-            <div class="matchup" id="m17">
-                <div class="team team-1">Menunggu Pemenang...</div>
-                <div class="team team-2">Menunggu Pemenang...</div>
-            </div>
-        </div>
-        
-        <!-- Tambahkan divisi untuk Perempat Final, Semifinal, dan Final -->
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>FIFA World Cup 2026 Bracket</title>
+
+<link rel="stylesheet"
+href="stylepd.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- BACKGROUND OVERLAY -->
+
+<div class="bg-overlay"></div>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        🏆 FIFA WORLD CUP
+
+        <span>2026</span>
+
     </div>
 
-    <script src="pialadunia.js"></script>
+    <nav>
+
+        <a href="#">Beranda</a>
+
+        <a href="#">Klasemen</a>
+
+        <a href="#">Jadwal</a>
+
+        <a href="#">Top Skor</a>
+
+        <a href="#" class="active">Bracket</a>
+
+    </nav>
+
+    <button class="live-btn">
+
+        LIVE SCORE
+
+    </button>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+
+        WORLD CUP 2026
+
+    </h1>
+
+    <p>
+
+        KNOCKOUT STAGE BRACKET
+
+    </p>
+
+</section>
+
+<!-- BRACKET -->
+
+<section class="bracket-container">
+
+    <!-- SVG CONNECTOR -->
+
+    <svg id="svg-lines"></svg>
+
+    <!-- LEFT -->
+
+    <div class="left-bracket">
+
+        <div class="round">
+
+            <h3>ROUND OF 32</h3>
+
+            <div
+            id="left32"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>ROUND OF 16</h3>
+
+            <div
+            id="left16"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>QUARTER FINAL</h3>
+
+            <div
+            id="left8"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>SEMI FINAL</h3>
+
+            <div
+            id="left4"
+            class="matches">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div class="center-area">
+
+        <div class="final-title">
+
+            FINAL
+
+        </div>
+
+        <div
+        id="finalMatch">
+
+        </div>
+
+        <div class="trophy">
+
+            🏆
+
+        </div>
+
+        <div class="update-box">
+
+            <span>
+                Update Terakhir
+            </span>
+
+            <strong
+            id="updateTime">
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-bracket">
+
+        <div class="round">
+
+            <h3>SEMI FINAL</h3>
+
+            <div
+            id="right4"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>QUARTER FINAL</h3>
+
+            <div
+            id="right8"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>ROUND OF 16</h3>
+
+            <div
+            id="right16"
+            class="matches">
+            </div>
+
+        </div>
+
+        <div class="round">
+
+            <h3>ROUND OF 32</h3>
+
+            <div
+            id="right32"
+            class="matches">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INFO -->
+
+<section class="info-panel">
+
+    <div class="info-card">
+
+        <div>🌎</div>
+
+        <div>
+
+            <h4>Negara</h4>
+
+            <p>48 Tim</p>
+
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <div>⚽</div>
+
+        <div>
+
+            <h4>Pertandingan</h4>
+
+            <p>104 Match</p>
+
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <div>🏟️</div>
+
+        <div>
+
+            <h4>Venue</h4>
+
+            <p>16 Stadion</p>
+
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <div>📅</div>
+
+        <div>
+
+            <h4>Tahun</h4>
+
+            <p>2026</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    © Gusman.id - FIFA World Cup Bracket
+
+</footer>
+
+<script src="pialadunia.js"></script>
+
 </body>
+
 </html>

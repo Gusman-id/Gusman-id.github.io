@@ -133,6 +133,10 @@
   .timeline-item h3{
     color:#011F7B;
   }
+
+  .timeline-item ul{
+    padding-left:20px;
+  }
   
   .job{
     color:#FFBA09;
@@ -149,6 +153,10 @@
     border-radius:12px;
     margin-bottom:20px;
     box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  }
+
+  .edu-card ul{
+    padding-left:20px;
   }
   
   /* FOOTER */

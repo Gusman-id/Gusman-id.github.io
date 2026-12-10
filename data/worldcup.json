@@ -1,0 +1,78 @@
+{
+  "updated": "2026-06-28 21:15 WITA",
+  "matches": [
+
+    {
+      "stage": "LAST_32",
+      "homeTeam": { "name": "Argentina" },
+      "awayTeam": { "name": "Australia" },
+      "score": {
+        "fullTime": {
+          "home": 2,
+          "away": 0
+        }
+      }
+    },
+
+    {
+      "stage": "LAST_32",
+      "homeTeam": { "name": "France" },
+      "awayTeam": { "name": "Sweden" },
+      "score": {
+        "fullTime": {
+          "home": 3,
+          "away": 1
+        }
+      }
+    },
+
+    {
+      "stage": "LAST_16",
+      "homeTeam": { "name": "Argentina" },
+      "awayTeam": { "name": "France" },
+      "score": {
+        "fullTime": {
+          "home": 1,
+          "away": 0
+        }
+      }
+    },
+
+    {
+      "stage": "QUARTER_FINALS",
+      "homeTeam": { "name": "Argentina" },
+      "awayTeam": { "name": "Brazil" },
+      "score": {
+        "fullTime": {
+          "home": 2,
+          "away": 1
+        }
+      }
+    },
+
+    {
+      "stage": "SEMI_FINALS",
+      "homeTeam": { "name": "Argentina" },
+      "awayTeam": { "name": "England" },
+      "score": {
+        "fullTime": {
+          "home": 3,
+          "away": 2
+        }
+      }
+    },
+
+    {
+      "stage": "FINAL",
+      "homeTeam": { "name": "Argentina" },
+      "awayTeam": { "name": "Spain" },
+      "score": {
+        "fullTime": {
+          "home": 2,
+          "away": 1
+        }
+      }
+    }
+
+  ]
+}
